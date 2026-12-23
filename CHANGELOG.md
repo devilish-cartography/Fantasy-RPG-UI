@@ -1,3 +1,6 @@
+# Version 2.0.1 - Monk's Enhanced Journal
+- Monk's Enhanced Journal is now themed like plain journals (it was left unstyled in 2.0.0): ribbon title, wooden tab bar, navigation and journal list, and the page on parchment with dark, readable text.
+
 # Version 2.0.0 - V14 Remaster
 - Rebuilt for Foundry V13 and V14. The V10 styling no longer matched Foundry's interface, so it was rewritten around the original art.
 - No longer needs lib-themer or libWrapper. The theme options are now ordinary module settings (Game Settings → Configure Settings → Fantasy RPG UI).

@@ -39,7 +39,7 @@ const AREAS = {
 
 /** Windows the theme never frames: frameless HUDs and modules that draw their own look. */
 const ALWAYS_SKIP = [
-	"tokenbar", "MonksEnhancedJournal", "bg3-hud", "bg3-hotbar", "taskbar", "epic-rolls", "dice-so-nice-config"
+	"tokenbar", "bg3-hud", "bg3-hotbar", "taskbar", "epic-rolls", "dice-so-nice-config"
 ];
 
 function setting(key) { return game.settings.get(ID, key); }
@@ -127,6 +127,28 @@ function mark(app) {
 	el.classList.add("themed");
 	el.classList.toggle("theme-light", !dark);
 	el.classList.toggle("theme-dark", dark);
+	if (el.classList.contains("monks-enhanced-journal")) watchInnerTheme(el);
+}
+
+/**
+ * Monk's Enhanced Journal gives its page area its own dark colour scheme and redraws it on
+ * its own schedule, so keep that area matched to the parchment while the window is styled.
+ */
+const watched = new WeakSet();
+function watchInnerTheme(el) {
+	const fix = () => {
+		if (!el.classList.contains("frpg-window")) return;
+		const dark = document.body.classList.contains("frpg-page-dark");
+		for (const inner of el.querySelectorAll(".enhanced-journal-body > .content.themed")) {
+			if (inner.classList.contains("theme-light") === !dark && inner.classList.contains("theme-dark") === dark) continue;
+			inner.classList.toggle("theme-light", !dark);
+			inner.classList.toggle("theme-dark", dark);
+		}
+	};
+	fix();
+	if (watched.has(el)) return;
+	watched.add(el);
+	new MutationObserver(fix).observe(el, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
 }
 
 function restoreTheme(el) {

@@ -46,7 +46,7 @@ The user wants compatibility with modules that touch Foundry's UI, whether they'
 ## Chat cards and messages
 | Module | id |
 |---|---|
-| Midi QOL | midi-qol |
+| Midi QOL (user does not use it: skip) | midi-qol |
 | Dice So Nice! | dice-so-nice |
 | Monk's TokenBar (roll cards) | monks-tokenbar |
 | Item Piles (trade messages) | item-piles |

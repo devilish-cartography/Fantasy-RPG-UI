@@ -36,7 +36,9 @@ All of these are world settings, set by the GM, except the first.
 - **Sidebar frame**, and the parchments for **chat**, **whispers** and **blind** messages.
 - **Windows to leave unstyled:** a comma-separated list of window ids or classes, for a module whose windows clash with the frame.
 
-Windows from these modules are always left with their own look: Monk's TokenBar, Monk's Enhanced Journal, BG3 Inspired HUD, Taskbar and Epic Rolls.
+Windows from these modules are always left with their own look: Monk's TokenBar, BG3 Inspired HUD, Taskbar and Epic Rolls.
+
+**Monk's Enhanced Journal** is themed to match plain journals: wooden boards for the tab bar, navigation and journal list, and the page on parchment.
 
 ## Licences
 
