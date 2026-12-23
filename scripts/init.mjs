@@ -96,6 +96,7 @@ function apply() {
 	body.toggle("frpg-page-dark", DARK_PAGES.has(setting("window-page")));
 	for (const app of foundry.applications.instances.values()) mark(app);
 	for (const app of Object.values(ui.windows ?? {})) mark(app);
+	markAllMessages();
 }
 
 function skipList() {
@@ -137,7 +138,35 @@ function restoreTheme(el) {
 	delete el.dataset.frpgTheme;
 }
 
+/**
+ * Chat messages: tag each with .frpg-message and give it Foundry's light (or, on a dark
+ * parchment, dark) colour scheme so system chat cards read correctly on the parchment.
+ */
+function markMessage(li) {
+	if (!(li instanceof HTMLElement) || !li.classList.contains("chat-message")) return;
+	const on = document.body.classList.contains("frpg-chat");
+	if (!on) {
+		if (li.classList.contains("frpg-message")) {
+			li.classList.remove("frpg-message", "frpg-dark", "themed", "theme-light", "theme-dark");
+		}
+		return;
+	}
+	const kind = li.classList.contains("blind") || li.dataset.messageMode === "gm" ? "blind"
+		: li.classList.contains("whisper") ? "whisper" : "chat";
+	const dark = document.body.classList.contains(`frpg-${kind}-dark`);
+	li.classList.add("frpg-message", "themed");
+	li.classList.toggle("frpg-dark", dark);
+	li.classList.toggle("theme-light", !dark);
+	li.classList.toggle("theme-dark", dark);
+}
+function markAllMessages() {
+	document.querySelectorAll(".chat-message").forEach(markMessage);
+}
+
 Hooks.once("init", register);
+Hooks.on("renderChatMessageHTML", (message, html) => markMessage(html));
+Hooks.on("renderChatLog", () => markAllMessages());
+Hooks.once("ready", () => markAllMessages());
 Hooks.once("setup", apply);
 Hooks.once("ready", apply);
 Hooks.on("renderApplicationV2", app => mark(app));

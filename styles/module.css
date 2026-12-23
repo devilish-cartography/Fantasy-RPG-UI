@@ -214,3 +214,163 @@ CSS variables chosen in the settings: --frpg-title, --frpg-journal-title, --frpg
 	border-bottom: 2px solid rgb(90 50 20 / 45%);
 	color: var(--frpg-text-dark);
 }
+
+/*======================================================================*/
+/* SHARED: carved buttons for the interface controls
+/*======================================================================*/
+:is(.frpg-controls #scene-controls, .frpg-sidebar #sidebar-tabs, .frpg-hotbar .hotbar-controls) button.ui-control,
+.frpg-navigation #scene-navigation > a.ui-control {
+	background: var(--rpg-ui-button-border) center / 100% 100% no-repeat;
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+	color: var(--frpg-text-light);
+	text-shadow: var(--frpg-shadow);
+}
+:is(.frpg-controls #scene-controls, .frpg-sidebar #sidebar-tabs, .frpg-hotbar .hotbar-controls) button.ui-control:is(:hover, :focus-visible),
+.frpg-navigation #scene-navigation > a.ui-control:hover {
+	background-image: var(--rpg-ui-button-border-pressed);
+	color: #fff;
+}
+:is(.frpg-controls #scene-controls, .frpg-sidebar #sidebar-tabs) button.ui-control:is(.active, [aria-pressed="true"]) {
+	background-image: var(--rpg-ui-button-border-pressed);
+	color: #ffd27a;
+	filter: drop-shadow(0 0 3px rgb(255 190 90 / 70%));
+}
+
+/*======================================================================*/
+/* SCENE CONTROLS
+/*======================================================================*/
+
+.frpg-controls #scene-controls :is(#scene-controls-layers, #scene-controls-tools) { gap: 4px; }
+
+/*======================================================================*/
+/* SIDEBAR
+/*======================================================================*/
+.frpg-sidebar #sidebar-tabs button.ui-control { height: 34px; width: 34px; }
+.frpg-sidebar #sidebar-content.expanded {
+	background: none;
+	border: 10px solid transparent;
+	border-image: var(--frpg-sidebar-frame) 60 fill / 20px / 0 round;
+	border-radius: 0;
+	box-shadow: 0 6px 24px rgb(0 0 0 / 60%);
+}
+/* Directory folders on wooden boards. */
+.frpg-sidebar #sidebar .directory-list .folder > .folder-header {
+	background: none;
+	border: 4px solid transparent;
+	border-image: var(--rpg-ui-background-wood) 60 fill / 10px / 0 round;
+	color: var(--frpg-text-light);
+	text-shadow: var(--frpg-shadow);
+}
+.frpg-sidebar #sidebar .directory-header search,
+.frpg-sidebar #sidebar .directory-header .header-actions button {
+	text-shadow: var(--frpg-shadow);
+}
+.frpg-sidebar #sidebar .directory-header .header-actions button {
+	background: var(--frpg-button-small) center / 100% 100% no-repeat;
+	border: none;
+	border-radius: 0;
+	color: var(--frpg-text-light);
+	min-height: 32px;
+	padding-bottom: 3px;
+}
+.frpg-sidebar #sidebar .directory-header .header-actions button:is(:hover, :focus-visible) {
+	background-image: var(--frpg-button-small-pressed);
+	padding-bottom: 0;
+	padding-top: 3px;
+}
+
+/*======================================================================*/
+/* CHAT MESSAGES: parchment cards (the script switches them to light colours)
+/*======================================================================*/
+.frpg-chat .chat-message.frpg-message {
+	background: none;
+	border: 12px solid transparent;
+	border-image: var(--frpg-chat-page) 85 fill / 18px / 0 round;
+	border-radius: 0;
+	box-shadow: none;
+	color: var(--frpg-text-dark);
+	padding: 0 2px;
+}
+.frpg-chat .chat-message.frpg-message.whisper { border-image-source: var(--frpg-whisper-page); }
+.frpg-chat .chat-message.frpg-message:is(.blind, .gm-only, [data-message-mode="gm"]) { border-image-source: var(--frpg-blind-page); }
+.frpg-chat .chat-message.frpg-message .message-header { color: #5a3d22; }
+.frpg-chat .chat-message.frpg-message .message-header .message-sender { color: var(--frpg-text-dark); }
+.frpg-chat .chat-message.frpg-message.frpg-dark,
+.frpg-chat .chat-message.frpg-message.frpg-dark :is(.message-header, .message-sender) { color: var(--frpg-text-light); }
+
+/* Chat input on parchment. */
+.frpg-chat #chat-message.chat-input {
+	background: none;
+	border: 10px solid transparent;
+	border-image: var(--frpg-chat-page) 85 fill / 16px / 0 round;
+	border-radius: 0;
+	color: var(--frpg-text-dark);
+}
+.frpg-chat #chat-message.chat-input .editor-content::before,
+.frpg-chat #chat-message.chat-input :is(.ProseMirror, .editor-content) { color: var(--frpg-text-dark); }
+
+/*======================================================================*/
+/* HOTBAR
+/*======================================================================*/
+.frpg-hotbar #action-bar .slot {
+	background: var(--rpg-ui-button-rounded) center / 100% 100% no-repeat;
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+}
+.frpg-hotbar #action-bar .slot:is(:hover, .active) { background-image: var(--rpg-ui-button-rounded-pressed); }
+.frpg-hotbar #action-bar .slot img { border-radius: 8px; margin: 7px; width: calc(100% - 14px); height: calc(100% - 14px); }
+.frpg-hotbar #action-bar .slot .key {
+	background: var(--rpg-ui-icon-number) center / 100% 100% no-repeat;
+	color: var(--frpg-text-light);
+	text-shadow: var(--frpg-shadow);
+	height: 20px;
+	width: 20px;
+	line-height: 20px;
+	text-align: center;
+	top: -4px;
+	right: -4px;
+	left: auto;
+}
+.frpg-hotbar .hotbar-controls button.ui-control { height: 28px; width: 28px; }
+
+/*======================================================================*/
+/* PLAYERS LIST
+/*======================================================================*/
+.frpg-players #players {
+	background: none;
+	border: 8px solid transparent;
+	border-image: var(--frpg-sidebar-frame) 60 fill / 16px / 0 round;
+	border-radius: 0;
+	box-shadow: 0 4px 16px rgb(0 0 0 / 50%);
+	color: var(--frpg-text-light);
+	text-shadow: var(--frpg-shadow);
+}
+.frpg-players #players #players-active,
+.frpg-players #players .players-list { background: none; border: none; }
+
+/*======================================================================*/
+/* SCENE NAVIGATION: wooden tabs
+/*======================================================================*/
+.frpg-navigation #scene-navigation .scene-navigation-menu li.scene {
+	background: var(--rpg-ui-background-button) center / 100% 100% no-repeat;
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+	color: var(--frpg-text-light);
+	min-height: 34px;
+	padding: 6px 14px 8px;
+	text-shadow: var(--frpg-shadow);
+}
+.frpg-navigation #scene-navigation .scene-navigation-menu li.scene:hover { filter: brightness(1.15); }
+.frpg-navigation #scene-navigation .scene-navigation-menu li.scene.active {
+	color: #ffd27a;
+	filter: drop-shadow(0 0 3px rgb(255 190 90 / 60%));
+}
+
+/* Let the frame show through the sidebar tabs and the chat input. */
+.frpg-sidebar #sidebar-content.expanded > .sidebar-tab { background: none; }
+.frpg-chat #chat-message.chat-input .editor-container { background: none; }
+.frpg-players #players { min-width: 216px; width: fit-content; }
