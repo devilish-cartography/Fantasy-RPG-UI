@@ -549,3 +549,13 @@ CSS variables chosen in the settings: --frpg-title, --frpg-journal-title, --frpg
 	background: rgb(90 50 20 / 18%);
 	color: #000;
 }
+
+/* MODULE: BG3 Inspired HUD settings windows and dialogs (the HUD itself is skipped).
+   They colour text with --bg3-text*, a light grey meant for dark panels: darken it on parchment. */
+body:not(.frpg-page-dark) .frpg-window.bg3-dialog {
+	--bg3-text: var(--frpg-text-dark);
+	--bg3-text-color: var(--frpg-text-dark);
+	--bg3-text-color-hover: #000;
+	--bg3-text-muted: #5a4630;
+	--bg3-text-secondary-color: #5a4630;
+}

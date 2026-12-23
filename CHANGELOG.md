@@ -1,3 +1,7 @@
+# Version 2.0.4 - BG3 Inspired HUD and turned-off modules
+- BG3 Inspired HUD: its settings windows (Theme, Layout & Appearance, Display, Portrait Data and the rest) and its small dialogs (Create View, item pickers) are now framed and on parchment, with dark readable text. The HUD itself still keeps its own look, and it hides Foundry's hotbar, so the theme never touches it.
+- Checked with no changes needed: Bossbar, Party HUD, Hurry Up, Simple Timekeeping & Calendar, Quick Insert, Autocomplete Mentions, DFreds Convenient Effects, Ownership Viewer, GM Vision, Compact Scene Navigation, Mini Scene Navigation, Mastercrafted, Gatherer, Potion Crafting & Gathering, Skill Trees, Hexplorer, Aedif's Tactical Grid, Tokenizer, DDB Importer.
+
 # Version 2.0.3 - Menus and TokenBar
 - Window "…" menus and right-click menus (for example on actors in the sidebar) are now on parchment with dark text.
 - Monk's TokenBar: the floating bar gets the stone frame and carved buttons (area: Other modules' panels). Its Request Roll window is framed like other windows.

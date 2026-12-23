@@ -64,3 +64,8 @@ acelib, ATL, agnostic-light, levelsautocover, automated-conditions-5e, dae, dnd5
 
 ## Dropped
 - **lib-themer**: verified only to V11, abandoned in 2023. The V14 version moves its options into the module's own settings and no longer requires it.
+
+## Checked for 2.0.4 (turned on in the test world, 22 Dec 2026)
+- **BG3 Inspired HUD (now on in the user's game)**: the HUD (`#bg3-hotbar`) hides Foundry's hotbar and has no window frame, so the theme doesn't touch it. Its settings windows and dialogs carry the class `bg3-dialog`; they're now themed, with its `--bg3-text*` colours darkened on parchment.
+- **Fine as is**: bossbar, party-monitor-dock, hurry-up, simple-timekeeping, quick-insert (keeps its own dark pop-up), autocomplete-mentions, dfreds-convenient-effects (sidebar tab), permission_viewer, gm-vision, compact-scene-navigation, mini-scene-navigation, mastercrafted, gatherer, potion-crafting-and-gathering, skill-tree, hexplorer, aedifs-tactical-grid, vtta-tokenizer, ddb-importer, monks-shops, puzzle-locks, monks-combat-marker, follow-me-if-you-can, popout, dfreds-droppables (all loaded without problems; windows framed and readable).
+- **Not checked**: harvester (needs the `requestor` library, which isn't installed) and chris-premades (needs Midi QOL, which the user doesn't use). SmallTime didn't show its widget in V14.

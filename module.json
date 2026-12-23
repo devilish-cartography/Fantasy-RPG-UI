@@ -2,7 +2,7 @@
 	"id": "fantasy-rpg-ui",
 	"title": "Fantasy RPG UI",
 	"description": "A UI overhaul that gives Foundry Virtual Tabletop's interface a classic RPG look: stone and wood frames, parchment pages, ribbon title plates and carved buttons. Originally by Mouse0270; remastered for Foundry V13 and V14.",
-	"version": "2.0.3",
+	"version": "2.0.4",
 	"compatibility": {
 		"minimum": "13",
 		"verified": "14"
@@ -33,7 +33,7 @@
 	],
 	"url": "https://github.com/devilish-cartography/Fantasy-RPG-UI",
 	"manifest": "https://github.com/devilish-cartography/Fantasy-RPG-UI/releases/latest/download/module.json",
-	"download": "https://github.com/devilish-cartography/Fantasy-RPG-UI/releases/download/v2.0.3/module.zip",
+	"download": "https://github.com/devilish-cartography/Fantasy-RPG-UI/releases/download/v2.0.4/module.zip",
 	"readme": "https://github.com/devilish-cartography/Fantasy-RPG-UI/blob/main/README.md",
 	"bugs": "https://github.com/devilish-cartography/Fantasy-RPG-UI/issues"
 }

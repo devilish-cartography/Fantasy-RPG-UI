@@ -40,7 +40,7 @@ const AREAS = {
 
 /** Windows the theme never frames: frameless HUDs and modules that draw their own look. */
 const ALWAYS_SKIP = [
-	"tokenbar", "bg3-hud", "bg3-hotbar", "taskbar", "epic-rolls", "dice-so-nice-config", "simple-quest-app-v2"
+	"tokenbar", "bg3-hotbar", "taskbar", "epic-rolls", "dice-so-nice-config", "simple-quest-app-v2"
 ];
 
 function setting(key) { return game.settings.get(ID, key); }
