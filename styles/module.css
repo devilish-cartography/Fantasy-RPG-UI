@@ -501,3 +501,51 @@ CSS variables chosen in the settings: --frpg-title, --frpg-journal-title, --frpg
 	top: auto;
 	transform: none;
 }
+
+/*======================================================================*/
+/* MODULE: Monk's TokenBar (area: Other modules' panels)
+/* The floating bar keeps its own layout; it gets the stone frame and carved buttons.
+/*======================================================================*/
+.frpg-modules #tokenbar {
+	background: none;
+	border: 6px solid transparent;
+	border-image: var(--frpg-frame) 60 fill / 14px / 0 round;
+	border-radius: 0;
+	box-shadow: 0 4px 16px rgb(0 0 0 / 60%);
+}
+.frpg-modules #tokenbar .tokenbar-buttons button {
+	background: var(--rpg-ui-button-border) center / 100% 100% no-repeat;
+	border: none;
+	border-radius: 0;
+	color: var(--frpg-text-light);
+	height: 26px;
+	text-shadow: var(--frpg-shadow);
+	width: 26px;
+}
+.frpg-modules #tokenbar .tokenbar-buttons button:is(:hover, .active, [aria-pressed="true"]) {
+	background-image: var(--rpg-ui-button-border-pressed);
+	color: #ffd27a;
+}
+.frpg-modules #tokenbar .window-header :is(button, .window-title) { color: var(--frpg-text-light); text-shadow: var(--frpg-shadow); }
+
+/*======================================================================*/
+/* MENUS: window "…" menus and right-click menus on parchment
+/*======================================================================*/
+.frpg-windows #context-menu {
+	background: none;
+	border: 10px solid transparent;
+	border-image: var(--frpg-page) 85 fill / 16px / 0 round;
+	border-radius: 0;
+	box-shadow: 0 4px 16px rgb(0 0 0 / 60%);
+	color: var(--frpg-text-dark);
+}
+.frpg-windows #context-menu :is(.context-items, .context-item) {
+	background: none;
+	border-color: rgb(90 50 20 / 25%);
+	color: var(--frpg-text-dark);
+	text-shadow: none;
+}
+.frpg-windows #context-menu .context-item:is(:hover, :focus-visible) {
+	background: rgb(90 50 20 / 18%);
+	color: #000;
+}

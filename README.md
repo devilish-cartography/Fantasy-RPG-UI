@@ -25,7 +25,8 @@ Each area can be switched on or off in **Game Settings → Configure Settings �
 - **Sidebar:** a stone frame, carved tab buttons, and wooden folder headers in the directories.
 - **Chat:** messages on parchment cards, with separate parchments for whispers and blind or GM-only messages, and a parchment chat box.
 - **Macro hotbar, scene controls, players list and scene tabs:** carved slots, buttons and wooden tabs.
-- **Other modules' panels:** Visual Active Effects' icons get carved frames and its hover details sit on parchment.
+- **Other modules' panels:** Visual Active Effects' icons get carved frames and its hover details sit on parchment; Monk's TokenBar gets the stone frame and carved buttons.
+- **Menus:** window "…" menus and right-click menus sit on parchment.
 
 ## Settings
 

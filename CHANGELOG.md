@@ -1,3 +1,8 @@
+# Version 2.0.3 - Menus and TokenBar
+- Window "…" menus and right-click menus (for example on actors in the sidebar) are now on parchment with dark text.
+- Monk's TokenBar: the floating bar gets the stone frame and carved buttons (area: Other modules' panels). Its Request Roll window is framed like other windows.
+- Checked with no changes needed: Item Piles trading, Raise My Hand, Paper Doll, Combat Booster (draws on the map only).
+
 # Version 2.0.2 - Module panels
 - New area setting, "Theme: Other modules' panels". It starts with Visual Active Effects: carved frames around the effect icons, and the hover details on parchment.
 - Simple Quest's window keeps its own look. It has its own themes (try "Classic Fantasy" in its settings) and the parchment made its text hard to read.
