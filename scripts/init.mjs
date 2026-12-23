@@ -1,53 +1,149 @@
-// GET MODULE FUNCTIONS
-import { MODULE } from './_module.mjs';
+/**
+ * Fantasy RPG UI: V14 remaster.
+ * Original module by Mouse0270 (MIT). Remastered for Foundry V13/V14 without lib-themer:
+ * the theme options are ordinary Foundry settings, applied as CSS variables on <html>
+ * and as classes on <body>. All styling lives in styles/module.css.
+ */
+const ID = "fantasy-rpg-ui";
 
-// GET CORE MODULE
-import { default as CORE } from './module.mjs';
+const TITLES = {
+	"iron": "Iron",
+	"ribbon-black": "Ribbon: Black", "ribbon-blue": "Ribbon: Blue", "ribbon-brown": "Ribbon: Brown",
+	"ribbon-green": "Ribbon: Green", "ribbon-green-dark": "Ribbon: Dark Green", "ribbon-navy": "Ribbon: Navy",
+	"ribbon-navy-purple": "Ribbon: Navy Purple", "ribbon-orange": "Ribbon: Orange", "ribbon-pink": "Ribbon: Pink",
+	"ribbon-purple": "Ribbon: Purple", "ribbon-red": "Ribbon: Red", "ribbon-sky-blue": "Ribbon: Sky Blue",
+	"ribbon-yellow": "Ribbon: Yellow", "ribbon-yellow-green": "Ribbon: Yellow Green"
+};
+const FRAMES = { "stone": "Stone", "wood": "Wood", "wood-alt": "Wood (alternate)", "board": "Board" };
+const PAGES = {
+	"parchment": "Parchment", "parchment-with-nails": "Parchment with Nails", "old-fabric": "Old Fabric",
+	"parchment-black": "Parchment: Black", "parchment-blue": "Parchment: Blue", "parchment-dark-green": "Parchment: Dark Green",
+	"parchment-green": "Parchment: Green", "parchment-navy": "Parchment: Navy", "parchment-navy-purple": "Parchment: Navy Purple",
+	"parchment-orange": "Parchment: Orange", "parchment-pink": "Parchment: Pink", "parchment-purple": "Parchment: Purple",
+	"parchment-red": "Parchment: Red", "parchment-sky-blue": "Parchment: Sky Blue", "parchment-yellow": "Parchment: Yellow",
+	"parchment-yellow-green": "Parchment: Yellow Green"
+};
+/** Parchments dark enough that text on them must be light. */
+const DARK_PAGES = new Set(["parchment-black", "parchment-navy", "parchment-navy-purple", "parchment-dark-green", "parchment-purple"]);
 
-// GET MIGRATION
-import './_migration.mjs';
+/** Parts of the screen the theme can style, each with its own on/off setting. */
+const AREAS = {
+	windows: ["Windows and dialogs", "Stone frames, parchment pages and title plates on windows, sheets and dialogs."],
+	sidebar: ["Sidebar", "The sidebar tabs and the directory lists (actors, items, journals, compendiums…)."],
+	chat: ["Chat messages", "Chat messages on parchment cards."],
+	hotbar: ["Macro hotbar", "Carved slots for the macro bar."],
+	controls: ["Scene controls", "Carved buttons for the tool column on the left."],
+	players: ["Players list", "The players list in the bottom left."],
+	navigation: ["Scene navigation", "Wooden tabs for the scene bar at the top."]
+};
 
-/* ─────────────── ⋆⋅☆⋅⋆ ─────────────── */
-// socketlib HOOKS -> socketlib.ready
-/* ─────────────── ⋆⋅☆⋅⋆ ─────────────── */
-Hooks.once('socketlib.ready', () => {
-	MODULE.debug('SOCKETLIB Ready - SOCKET'); // WONT REGISTER CAUSE CALL HAPPENS WAY TO EARLY
-	//CORE.registerSocketLib();
-});
+/** Windows the theme never frames: frameless HUDs and modules that draw their own look. */
+const ALWAYS_SKIP = [
+	"tokenbar", "MonksEnhancedJournal", "bg3-hud", "bg3-hotbar", "taskbar", "epic-rolls", "dice-so-nice-config"
+];
 
-/* ─────────────── ⋆⋅☆⋅⋆ ─────────────── */
-// 🧙 DEVELOPER MODE HOOKS -> devModeReady
-/* ─────────────── ⋆⋅☆⋅⋆ ─────────────── */
-Hooks.once('devModeReady', ({ registerPackageDebugFlag }) => {
-    registerPackageDebugFlag(MODULE.ID, 'level', {
-		choiceLabelOverrides: {
-			0: 'NONE',
-			1: 'ERROR',
-			2: 'WARN',
-			3: 'DEBUG',
-			4: 'INFO',
-			5: 'ALL'
-		}
+function setting(key) { return game.settings.get(ID, key); }
+
+function register() {
+	game.settings.register(ID, "enabled", {
+		name: "Use Fantasy RPG UI on this computer",
+		hint: "Turn the theme off for just this browser, without affecting anyone else.",
+		scope: "client", config: true, type: Boolean, default: true, onChange: apply
 	});
-});
+	for (const [key, [name, hint]] of Object.entries(AREAS)) {
+		game.settings.register(ID, `area-${key}`, {
+			name: `Theme: ${name}`, hint, scope: "world", config: true, type: Boolean, default: true, onChange: apply
+		});
+	}
+	const choice = (key, name, hint, choices, def) => game.settings.register(ID, key, {
+		name, hint, scope: "world", config: true, type: String, choices, default: def, onChange: apply
+	});
+	choice("window-title", "Window title plate", "The plate behind window titles.", TITLES, "iron");
+	choice("window-frame", "Window frame", "The material around the edge of windows.", FRAMES, "stone");
+	choice("window-page", "Window page", "The page that window contents sit on.", PAGES, "parchment");
+	choice("journal-title", "Journal title plate", "The plate behind journal titles.", TITLES, "ribbon-purple");
+	choice("sidebar-frame", "Sidebar frame", "The material behind the sidebar.", FRAMES, "stone");
+	choice("chat-page", "Chat message", "The parchment for ordinary chat messages.", PAGES, "parchment");
+	choice("chat-whisper", "Whispered chat message", "The parchment for whispers.", PAGES, "parchment-sky-blue");
+	choice("chat-blind", "Blind or GM-only chat message", "The parchment for blind rolls and GM-only messages.", PAGES, "parchment-red");
+	game.settings.register(ID, "skip-windows", {
+		name: "Windows to leave unstyled",
+		hint: "Advanced. Comma-separated ids or classes of windows the theme should not frame, for example: my-module-app, some-window-id",
+		scope: "world", config: true, type: String, default: "", onChange: apply
+	});
+}
 
-/* ─────────────── ⋆⋅☆⋅⋆ ─────────────── */
-// libThemer HOOKS -> lib-themer.Ready
-/* ─────────────── ⋆⋅☆⋅⋆ ─────────────── */
-Hooks.once('lib-themer.Ready', (API) => {
-	API.register(CORE.THEME);
-});
+/** Push the settings onto the page: CSS variables on <html>, area classes on <body>. */
+function apply() {
+	const root = document.documentElement.style;
+	const on = setting("enabled");
+	const body = document.body.classList;
+	body.toggle("frpg", on);
+	for (const key of Object.keys(AREAS)) body.toggle(`frpg-${key}`, on && setting(`area-${key}`));
 
-/* ─────────────── ⋆⋅☆⋅⋆ ─────────────── */
-// FOUNDRY HOOKS -> READY
-/* ─────────────── ⋆⋅☆⋅⋆ ─────────────── */
-Hooks.once('init', async () => {
-	CORE.init();
-});
-Hooks.once('ready', async () => {
-	
-});
+	const title = v => `var(--rpg-ui-title-${v})`;
+	const board = v => `var(--rpg-ui-background-${v})`;
+	root.setProperty("--frpg-title", title(setting("window-title")));
+	root.setProperty("--frpg-journal-title", title(setting("journal-title")));
+	root.setProperty("--frpg-frame", board(setting("window-frame")));
+	root.setProperty("--frpg-page", board(setting("window-page")));
+	root.setProperty("--frpg-sidebar-frame", board(setting("sidebar-frame")));
+	for (const [key, cls] of [["chat-page", "chat"], ["chat-whisper", "whisper"], ["chat-blind", "blind"]]) {
+		const v = setting(key);
+		root.setProperty(`--frpg-${cls}-page`, board(v));
+		body.toggle(`frpg-${cls}-dark`, DARK_PAGES.has(v));
+	}
+	body.toggle("frpg-page-dark", DARK_PAGES.has(setting("window-page")));
+	for (const app of foundry.applications.instances.values()) mark(app);
+	for (const app of Object.values(ui.windows ?? {})) mark(app);
+}
 
-/* ─────────────── ⋆⋅☆⋅⋆ ─────────────── */
-// FOUNDRY HOOKS -> MODULE FUNCTIONS
-/* ─────────────── ⋆⋅☆⋅⋆ ─────────────── */
+function skipList() {
+	return ALWAYS_SKIP.concat(setting("skip-windows").split(",").map(s => s.trim()).filter(Boolean));
+}
+
+/**
+ * Tag each framed window the theme should style with .frpg-window, and switch it to Foundry's
+ * light colour scheme so text reads dark-on-parchment (unless the chosen page is a dark one).
+ */
+function mark(app) {
+	const el = app?.element instanceof HTMLElement ? app.element : app?.element?.[0];
+	if (!(el instanceof HTMLElement)) return;
+	const framed = !!el.querySelector(":scope > .window-header");
+	const skipped = skipList().some(s => el.id === s || el.id.startsWith(`${s}-`) || el.classList.contains(s));
+	const style = framed && !skipped && document.body.classList.contains("frpg-windows");
+	if (style && !el.classList.contains("frpg-window")) {
+		el.classList.add("frpg-window");
+		el.dataset.frpgTheme = el.classList.contains("theme-dark") ? "dark" : el.classList.contains("theme-light") ? "light" : "none";
+	}
+	if (!style && el.classList.contains("frpg-window")) {
+		el.classList.remove("frpg-window");
+		restoreTheme(el);
+		return;
+	}
+	if (!style) return;
+	const dark = document.body.classList.contains("frpg-page-dark");
+	el.classList.add("themed");
+	el.classList.toggle("theme-light", !dark);
+	el.classList.toggle("theme-dark", dark);
+}
+
+function restoreTheme(el) {
+	const was = el.dataset.frpgTheme;
+	el.classList.remove("theme-light", "theme-dark");
+	if (was === "dark") el.classList.add("theme-dark");
+	else if (was === "light") el.classList.add("theme-light");
+	else el.classList.remove("themed");
+	delete el.dataset.frpgTheme;
+}
+
+Hooks.once("init", register);
+Hooks.once("setup", apply);
+Hooks.once("ready", apply);
+Hooks.on("renderApplicationV2", app => mark(app));
+Hooks.on("renderApplication", app => mark(app)); // older (V1) windows that some modules still use
+
+/** Small API for other modules and macros. */
+Hooks.once("ready", () => {
+	game.modules.get(ID).api = { apply, mark };
+});
