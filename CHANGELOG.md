@@ -1,3 +1,8 @@
+# Version 2.0.2 - Module panels
+- New area setting, "Theme: Other modules' panels". It starts with Visual Active Effects: carved frames around the effect icons, and the hover details on parchment.
+- Simple Quest's window keeps its own look. It has its own themes (try "Classic Fantasy" in its settings) and the parchment made its text hard to read.
+- Minimised windows show their title as plain text in the strip; the plate no longer overlaps the buttons.
+
 # Version 2.0.1 - Monk's Enhanced Journal
 - Monk's Enhanced Journal is now themed like plain journals (it was left unstyled in 2.0.0): ribbon title, wooden tab bar, navigation and journal list, and the page on parchment with dark, readable text.
 

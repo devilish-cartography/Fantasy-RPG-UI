@@ -34,12 +34,13 @@ const AREAS = {
 	hotbar: ["Macro hotbar", "Carved slots for the macro bar."],
 	controls: ["Scene controls", "Carved buttons for the tool column on the left."],
 	players: ["Players list", "The players list in the bottom left."],
-	navigation: ["Scene navigation", "Wooden tabs for the scene bar at the top."]
+	navigation: ["Scene navigation", "Wooden tabs for the scene bar at the top."],
+	modules: ["Other modules' panels", "Panels other modules add to the screen, such as Visual Active Effects."]
 };
 
 /** Windows the theme never frames: frameless HUDs and modules that draw their own look. */
 const ALWAYS_SKIP = [
-	"tokenbar", "bg3-hud", "bg3-hotbar", "taskbar", "epic-rolls", "dice-so-nice-config"
+	"tokenbar", "bg3-hud", "bg3-hotbar", "taskbar", "epic-rolls", "dice-so-nice-config", "simple-quest-app-v2"
 ];
 
 function setting(key) { return game.settings.get(ID, key); }

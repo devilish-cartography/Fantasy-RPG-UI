@@ -143,7 +143,7 @@ CSS variables chosen in the settings: --frpg-title, --frpg-journal-title, --frpg
 /* Minimised windows: just the frame and the plate. */
 .frpg-windows .frpg-window.minimized { border-width: 6px; }
 .frpg-windows .frpg-window.minimized > .window-header { height: 30px; min-height: 30px; }
-.frpg-windows .frpg-window.minimized > .window-header .window-title { top: -6px; height: 34px; }
+
 
 /* Resize handle sits on the frame corner. */
 .frpg-windows .frpg-window > .window-resize-handle { bottom: -6px; right: -6px; z-index: 3; }
@@ -462,4 +462,42 @@ CSS variables chosen in the settings: --frpg-title, --frpg-journal-title, --frpg
 	background: none;
 	border-bottom: 2px solid rgb(90 50 20 / 45%);
 	color: var(--frpg-text-dark);
+}
+
+/*======================================================================*/
+/* MODULE: Visual Active Effects (area: Other modules' panels)
+/*======================================================================*/
+.frpg-modules #visual-active-effects .effect-icon {
+	background: var(--rpg-ui-button-border) center / 100% 100% no-repeat;
+	box-shadow: none;
+	padding: 5px;
+}
+.frpg-modules #visual-active-effects .effect-icon .effect-icon-img { border-radius: 3px; }
+.frpg-modules #visual-active-effects hr.divider { border-top-color: rgb(120 90 60 / 70%); }
+.frpg-modules #tooltip.visual-active-effects {
+	background: none;
+	border: 12px solid transparent;
+	border-image: var(--frpg-page) 85 fill / 18px / 0 round;
+	box-shadow: 0 4px 16px rgb(0 0 0 / 60%);
+	color: var(--frpg-text-dark);
+}
+.frpg-modules #tooltip.visual-active-effects :is(.effect-info, .effect-info-header, .effect-info-details) { color: var(--frpg-text-dark); }
+.frpg-modules #tooltip.visual-active-effects .effect-info-header { font-family: var(--font-primary), serif; }
+/* Visual Active Effects sets this colour outside the CSS layers, so it needs !important to override. */
+.frpg-modules #tooltip.visual-active-effects .effect-info-header .name { color: var(--frpg-text-dark) !important; }
+
+/* Minimised windows: too narrow for a plate, so the title sits in the strip as plain text. */
+.frpg-windows .frpg-window.minimized > .window-header .window-title,
+.frpg-windows .frpg-window.minimized:is(.journal-sheet, .journal-entry, .monks-enhanced-journal) > .window-header .window-title {
+	background: none;
+	flex: 1;
+	height: auto;
+	justify-content: flex-start;
+	left: auto;
+	max-width: none;
+	min-width: 0;
+	padding: 0 4px;
+	position: static;
+	top: auto;
+	transform: none;
 }

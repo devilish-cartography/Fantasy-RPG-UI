@@ -25,6 +25,7 @@ Each area can be switched on or off in **Game Settings â†’ Configure Settings â†
 - **Sidebar:** a stone frame, carved tab buttons, and wooden folder headers in the directories.
 - **Chat:** messages on parchment cards, with separate parchments for whispers and blind or GM-only messages, and a parchment chat box.
 - **Macro hotbar, scene controls, players list and scene tabs:** carved slots, buttons and wooden tabs.
+- **Other modules' panels:** Visual Active Effects' icons get carved frames and its hover details sit on parchment.
 
 ## Settings
 
@@ -36,7 +37,7 @@ All of these are world settings, set by the GM, except the first.
 - **Sidebar frame**, and the parchments for **chat**, **whispers** and **blind** messages.
 - **Windows to leave unstyled:** a comma-separated list of window ids or classes, for a module whose windows clash with the frame.
 
-Windows from these modules are always left with their own look: Monk's TokenBar, BG3 Inspired HUD, Taskbar and Epic Rolls.
+Windows from these modules are always left with their own look: Monk's TokenBar, BG3 Inspired HUD, Taskbar, Epic Rolls and Simple Quest (which has its own themes; its "Classic Fantasy" theme pairs well).
 
 **Monk's Enhanced Journal** is themed to match plain journals: wooden boards for the tab bar, navigation and journal list, and the page on parchment.
 
