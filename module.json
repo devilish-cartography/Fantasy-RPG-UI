@@ -11,20 +11,29 @@
 		{
 			"name": "Mouse0270",
 			"url": "https://github.com/mouse0270/",
-			"flags": { "role": "Original author" }
+			"flags": {
+				"role": "Original author"
+			}
 		},
 		{
 			"name": "devilish-cartography",
 			"url": "https://github.com/devilish-cartography",
-			"flags": { "role": "V14 remaster" }
+			"flags": {
+				"role": "V14 remaster"
+			}
 		}
 	],
 	"relationships": {},
-	"esmodules": ["scripts/init.mjs"],
-	"styles": ["styles/assets.css", "styles/module.css"],
-	"url": "https://github.com/devilish-cartography/fantasy-rpg-ui",
-	"manifest": "https://github.com/devilish-cartography/fantasy-rpg-ui/releases/latest/download/module.json",
-	"download": "https://github.com/devilish-cartography/fantasy-rpg-ui/releases/download/v2.0.0/module.zip",
-	"readme": "https://github.com/devilish-cartography/fantasy-rpg-ui/blob/main/README.md",
-	"bugs": "https://github.com/devilish-cartography/fantasy-rpg-ui/issues"
+	"esmodules": [
+		"scripts/init.mjs"
+	],
+	"styles": [
+		"styles/assets.css",
+		"styles/module.css"
+	],
+	"url": "https://github.com/devilish-cartography/Fantasy-RPG-UI",
+	"manifest": "https://github.com/devilish-cartography/Fantasy-RPG-UI/releases/latest/download/module.json",
+	"download": "https://github.com/devilish-cartography/Fantasy-RPG-UI/releases/download/v2.0.0/module.zip",
+	"readme": "https://github.com/devilish-cartography/Fantasy-RPG-UI/blob/main/README.md",
+	"bugs": "https://github.com/devilish-cartography/Fantasy-RPG-UI/issues"
 }

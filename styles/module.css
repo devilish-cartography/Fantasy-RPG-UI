@@ -50,8 +50,8 @@ CSS variables chosen in the settings: --frpg-title, --frpg-journal-title, --frpg
 	background: none;
 	border: none;
 	color: var(--frpg-text-light);
-	height: 34px;
-	min-height: 34px;
+	height: 38px;
+	min-height: 38px;
 	padding: 0 2px 4px;
 	position: relative;
 	text-shadow: var(--frpg-shadow);
@@ -76,7 +76,7 @@ CSS variables chosen in the settings: --frpg-title, --frpg-journal-title, --frpg
 	padding: 0 2.25rem 2px;
 	position: absolute;
 	text-overflow: ellipsis;
-	top: -18px;
+	top: -9px;
 	transform: translateX(-50%);
 	white-space: nowrap;
 }
@@ -86,7 +86,7 @@ CSS variables chosen in the settings: --frpg-title, --frpg-journal-title, --frpg
 	background-image: var(--frpg-journal-title);
 	padding: 0 3.25rem 6px;
 	height: 46px;
-	top: -22px;
+	top: -12px;
 }
 
 /* Header buttons: small carved stone squares on the right. */
@@ -143,7 +143,7 @@ CSS variables chosen in the settings: --frpg-title, --frpg-journal-title, --frpg
 /* Minimised windows: just the frame and the plate. */
 .frpg-windows .frpg-window.minimized { border-width: 6px; }
 .frpg-windows .frpg-window.minimized > .window-header { height: 30px; min-height: 30px; }
-.frpg-windows .frpg-window.minimized > .window-header .window-title { top: -14px; height: 34px; }
+.frpg-windows .frpg-window.minimized > .window-header .window-title { top: -6px; height: 34px; }
 
 /* Resize handle sits on the frame corner. */
 .frpg-windows .frpg-window > .window-resize-handle { bottom: -6px; right: -6px; z-index: 3; }
@@ -374,3 +374,8 @@ CSS variables chosen in the settings: --frpg-title, --frpg-journal-title, --frpg
 .frpg-sidebar #sidebar-content.expanded > .sidebar-tab { background: none; }
 .frpg-chat #chat-message.chat-input .editor-container { background: none; }
 .frpg-players #players { min-width: 216px; width: fit-content; }
+/* Older (V1) windows: push the header buttons to the right like V2 windows. */
+.frpg-windows .frpg-window > .window-header > .window-title ~ a.header-button { flex: none; }
+.frpg-windows .frpg-window > .window-header > .window-title + a.header-button,
+.frpg-windows .frpg-window > .window-header > .window-title ~ a.header-button:first-of-type { margin-left: auto; }
+.frpg-windows .frpg-window > .window-header > a.header-button + a.header-button { margin-left: 2px; }

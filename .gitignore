@@ -2,3 +2,4 @@ _private/
 *.zip
 _preview/
 node_modules/
+dist/

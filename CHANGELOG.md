@@ -1,3 +1,11 @@
+# Version 2.0.0 - V14 Remaster
+- Rebuilt for Foundry V13 and V14. The V10 styling no longer matched Foundry's interface, so it was rewritten around the original art.
+- No longer needs lib-themer or libWrapper. The theme options are now ordinary module settings (Game Settings → Configure Settings → Fantasy RPG UI).
+- Styles windows and dialogs (including other modules' windows), journals, the sidebar and directories, chat messages and the chat box, the macro hotbar, scene controls, the players list and scene tabs.
+- Each area can be turned on or off; each player can turn the theme off for their own computer.
+- New setting to leave specific windows unstyled.
+- Chat messages: separate parchments for whispers and blind or GM-only messages.
+
 # Version 0.4.1 - Remove Compatibility Maximum for v11+ Support
 - Removed `compatibility.maximum` from module.json to allow for Foundry v11+ Support
 
